@@ -30,14 +30,19 @@ ARTICLES_RANGE: str = f"'{GOOGLE_SHEET_NAME}'!A2:G"
 # Newsletter is written to column H, same rows
 NEWSLETTER_COL: str = "H"
 
-# ── Gmail ──────────────────────────────────────────────────────────────────
-GMAIL_SENDER: str = os.getenv("GMAIL_SENDER", "clarafontaine.iapratique@gmail.com")
-GMAIL_APP_PASSWORD: str = _require("GMAIL_APP_PASSWORD")
-GMAIL_RECIPIENT: str = os.getenv("GMAIL_RECIPIENT", "b.jabelin@gmail.com")
-GMAIL_SUBJECT_PREFIX: str = "[L'IA Pratique]"
+# ── Email (Brevo SMTP) ─────────────────────────────────────────────────────
+BREVO_SMTP_SERVER: str = os.getenv("BREVO_SMTP_SERVER", "smtp-relay.brevo.com")
+BREVO_SMTP_PORT: int = int(os.getenv("BREVO_SMTP_PORT", "587"))
+BREVO_SMTP_LOGIN: str = _require("BREVO_SMTP_LOGIN")
+BREVO_SMTP_KEY: str = _require("BREVO_SMTP_KEY")
+BREVO_SENDER_NAME: str = os.getenv("BREVO_SENDER_NAME", "Clara Fontaine – L'IA Pratique")
+
+EMAIL_SENDER: str = os.getenv("GMAIL_SENDER", "clarafontaine.iapratique@gmail.com")
+EMAIL_RECIPIENT: str = os.getenv("GMAIL_RECIPIENT", "b.jabelin@gmail.com")
+EMAIL_SUBJECT_PREFIX: str = "[L'IA Pratique]"
 
 # ── Buffer ─────────────────────────────────────────────────────────────────
-BUFFER_ACCESS_TOKEN: str = _require("BUFFER_ACCESS_TOKEN")
+BUFFER_ACCESS_TOKEN: str = os.getenv("BUFFER_ACCESS_TOKEN", "")
 _raw_profile_ids: str = os.getenv("BUFFER_PROFILE_IDS", "")
 BUFFER_PROFILE_IDS: list[str] = [p.strip() for p in _raw_profile_ids.split(",") if p.strip()]
 

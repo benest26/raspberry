@@ -37,16 +37,21 @@ Respecte scrupuleusement le format suivant pour chaque post :
 
 POST 1 [X – Thread] :
 Thread de 4 tweets numérotés (1/4, 2/4, 3/4, 4/4).
-Hook fort sur le premier tweet. Dernier tweet se termine par : https://iapratique-fr.beehiiv.com
+Hook fort sur le premier tweet. Dernier tweet se termine par :
+👉 Abonne-toi à L'IA Pratique : https://iapratique-fr.beehiiv.com/subscribe
 
 POST 2 [LinkedIn – Article] :
-150 mots max, ton professionnel, question finale, hashtags : #IA #Productivité #IntelligenceArtificielle
+150 mots max, ton professionnel, question finale.
+Terminer par : 📩 La newsletter complète → https://iapratique-fr.beehiiv.com/subscribe
+Hashtags : #IA #Productivité #IntelligenceArtificielle
 
 POST 3 [X – Stat/Insight] :
-Un seul tweet, max 250 caractères, stat ou insight marquant + lien https://iapratique-fr.beehiiv.com
+Un seul tweet, max 250 caractères, stat ou insight marquant.
+Terminer par : 👉 https://iapratique-fr.beehiiv.com/subscribe
 
 POST 4 [LinkedIn – Liste] :
 "5 choses que j'ai apprises sur l'IA cette semaine" — format liste numérotée, concis.
+Terminer par : 📩 Chaque lundi dans L'IA Pratique → https://iapratique-fr.beehiiv.com/subscribe
 
 POST 5 [X – Engagement] :
 Une question ouverte courte pour provoquer des réponses, max 200 caractères.

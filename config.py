@@ -41,6 +41,14 @@ BUFFER_ACCESS_TOKEN: str = _require("BUFFER_ACCESS_TOKEN")
 _raw_profile_ids: str = os.getenv("BUFFER_PROFILE_IDS", "")
 BUFFER_PROFILE_IDS: list[str] = [p.strip() for p in _raw_profile_ids.split(",") if p.strip()]
 
+# ── Beehiiv ───────────────────────────────────────────────────────────────
+BEEHIIV_API_KEY: str = _require("BEEHIIV_API_KEY")
+BEEHIIV_PUBLICATION_ID: str = os.getenv(
+    "BEEHIIV_PUBLICATION_ID", "pub_59bf1c85-07b7-4397-a759-d88c1c364418"
+)
+BEEHIIV_SUBSCRIBE_URL: str = "https://iapratique-fr.beehiiv.com/subscribe"
+BEEHIIV_BASE_URL: str = "https://iapratique-fr.beehiiv.com"
+
 # ── Relevance AI (optional) ────────────────────────────────────────────────
 RELEVANCE_AI_REGION: str = os.getenv("RELEVANCE_AI_REGION", "d7b62b")
 RELEVANCE_AI_PROJECT: str = os.getenv(

@@ -16,6 +16,7 @@ import pytz
 from apscheduler.schedulers.blocking import BlockingScheduler
 from apscheduler.triggers.cron import CronTrigger
 
+import beehiiv_publisher
 import config
 import email_sender
 import newsletter_generator
@@ -45,6 +46,7 @@ def run_pipeline() -> None:
     3. Save newsletter to Google Sheets (column H)
     4. Send newsletter by email
     5. Generate 5 social posts and publish to Buffer
+    6. Publish newsletter as draft post on Beehiiv
     """
     tz = pytz.timezone(config.SCHEDULER_TIMEZONE)
     start_time = datetime.now(tz)
@@ -55,54 +57,63 @@ def run_pipeline() -> None:
     errors: list[str] = []
 
     # ── Step 1 : Read articles ─────────────────────────────────────────────
-    logger.info("[1/5] Reading articles from Google Sheets…")
+    logger.info("[1/6] Reading articles from Google Sheets…")
     try:
         articles = sheets_client.fetch_articles()
         if not articles:
             logger.warning("No articles found in the sheet. Aborting pipeline.")
             return
-        logger.info("[1/5] OK – %d articles loaded.", len(articles))
+        logger.info("[1/6] OK – %d articles loaded.", len(articles))
     except Exception as exc:
-        logger.error("[1/5] FAILED – %s", exc, exc_info=True)
+        logger.error("[1/6] FAILED – %s", exc, exc_info=True)
         return  # Cannot continue without articles
 
     # ── Step 2 : Generate newsletter ──────────────────────────────────────
-    logger.info("[2/5] Generating newsletter with Claude…")
+    logger.info("[2/6] Generating newsletter with Claude…")
     try:
         newsletter = newsletter_generator.generate_newsletter(articles)
-        logger.info("[2/5] OK – Newsletter generated (%d chars).", len(newsletter))
+        logger.info("[2/6] OK – Newsletter generated (%d chars).", len(newsletter))
     except Exception as exc:
-        logger.error("[2/5] FAILED – %s", exc, exc_info=True)
+        logger.error("[2/6] FAILED – %s", exc, exc_info=True)
         return  # Cannot continue without newsletter
 
     # ── Step 3 : Save to Google Sheets ────────────────────────────────────
-    logger.info("[3/5] Saving newsletter to Google Sheets (column H)…")
+    logger.info("[3/6] Saving newsletter to Google Sheets (column H)…")
     try:
         target_row = sheets_client.find_newsletter_row()
         sheets_client.save_newsletter(newsletter, row_index=target_row)
-        logger.info("[3/5] OK – Saved to row %d.", target_row)
+        logger.info("[3/6] OK – Saved to row %d.", target_row)
     except Exception as exc:
-        logger.error("[3/5] FAILED – %s", exc, exc_info=True)
+        logger.error("[3/6] FAILED – %s", exc, exc_info=True)
         errors.append(f"Google Sheets save: {exc}")
 
     # ── Step 4 : Send email ───────────────────────────────────────────────
-    logger.info("[4/5] Sending newsletter by email…")
+    logger.info("[4/6] Sending newsletter by email…")
     try:
         email_sender.send_newsletter(newsletter)
-        logger.info("[4/5] OK – Email sent to %s.", config.GMAIL_RECIPIENT)
+        logger.info("[4/6] OK – Email sent to %s.", config.GMAIL_RECIPIENT)
     except Exception as exc:
-        logger.error("[4/5] FAILED – %s", exc, exc_info=True)
+        logger.error("[4/6] FAILED – %s", exc, exc_info=True)
         errors.append(f"Email send: {exc}")
 
     # ── Step 5 : Social posts ─────────────────────────────────────────────
-    logger.info("[5/5] Generating & publishing 5 social posts…")
+    logger.info("[5/6] Generating & publishing 5 social posts…")
     try:
         posts = newsletter_generator.generate_social_posts(newsletter)
         social_publisher.publish_social_posts(posts)
-        logger.info("[5/5] OK – %d posts queued in Buffer.", len(posts))
+        logger.info("[5/6] OK – %d posts queued in Buffer.", len(posts))
     except Exception as exc:
-        logger.error("[5/5] FAILED – %s", exc, exc_info=True)
+        logger.error("[5/6] FAILED – %s", exc, exc_info=True)
         errors.append(f"Social posts: {exc}")
+
+    # ── Step 6 : Publish to Beehiiv ───────────────────────────────────────
+    logger.info("[6/6] Publishing newsletter to Beehiiv…")
+    try:
+        beehiiv_publisher.publish_to_beehiiv(newsletter, status="draft")
+        logger.info("[6/6] OK – Newsletter created as draft on Beehiiv.")
+    except Exception as exc:
+        logger.error("[6/6] FAILED – %s", exc, exc_info=True)
+        errors.append(f"Beehiiv publish: {exc}")
 
     # ── Summary ───────────────────────────────────────────────────────────
     end_time = datetime.now(tz)

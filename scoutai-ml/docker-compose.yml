@@ -1,0 +1,52 @@
+version: "3.9"
+
+# Environnement de développement local
+# Utilisation : docker compose up --build
+
+services:
+
+  # ── Base de données PostgreSQL ─────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: scoutai_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: scoutai
+      POSTGRES_USER: scoutai
+      POSTGRES_PASSWORD: scoutai_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scoutai -d scoutai"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── API FastAPI ────────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      target: production
+    container_name: scoutai_api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://scoutai:scoutai_dev_password@postgres:5432/scoutai
+      API_HOST: 0.0.0.0
+      API_PORT: "8080"
+      MODEL_DIR: /app/model/artifacts
+      START_SCHEDULER: "true"
+    ports:
+      - "8080:8080"
+    volumes:
+      # Persiste les artefacts du modèle entre les redémarrages
+      - model_artifacts:/app/model/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  model_artifacts:

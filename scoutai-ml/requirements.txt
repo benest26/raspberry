@@ -1,0 +1,28 @@
+# ── Machine Learning ─────────────────────────────────────────────────────────
+xgboost==2.1.1
+scikit-learn==1.5.2
+numpy==1.26.4
+pandas==2.2.3
+joblib==1.4.2
+
+# ── Base de données ──────────────────────────────────────────────────────────
+sqlalchemy==2.0.36
+psycopg2-binary==2.9.10
+alembic==1.14.0
+
+# ── API web ──────────────────────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.10.1
+pydantic-settings==2.6.1
+
+# ── Collecte de données ──────────────────────────────────────────────────────
+httpx==0.28.0
+tenacity==9.0.0
+
+# ── Planification (réentraînement hebdomadaire) ───────────────────────────────
+APScheduler==3.10.4
+
+# ── Utilitaires ─────────────────────────────────────────────────────────────
+python-dotenv==1.0.1
+loguru==0.7.2
